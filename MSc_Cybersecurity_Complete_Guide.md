@@ -136,6 +136,9 @@ Running `ls -la` shows permission codes like `-rw-r-----`:
 
 So `-rw-r-----` means Owner can read/write (`rw-`), Group can only read (`r--`), and Others have zero access (`---`). Never give `rwx` to "Others" on private keys or password files.
 
+### Where to Practice Linux Safely
+You don't need to wipe Windows or Mac to learn Linux: use browser-based **TryHackMe** (`tryhackme.com`), Windows' built-in **WSL (Windows Subsystem for Linux)**, or free **VirtualBox** virtual machines inside a safe window on your laptop.
+
 ---
 
 ## 2.2 How the Internet & Networks Work
@@ -201,7 +204,8 @@ Large files are chopped into tiny envelopes called **Packets** (with "From IP", 
 ### Symmetric vs. Asymmetric Encryption & HTTPS
 1. **Symmetric (One Shared Key — e.g., AES):** Same key locks and unlocks. Super fast, but hard to share the key safely over the internet.
 2. **Asymmetric (Public + Private Key — e.g., RSA):** Your **Public Key** is an open padlock anyone can use to lock a message to you; only your secret **Private Key** unlocks it. (**Digital Signatures** flip this: sign with Private Key, anyone verifies with Public Key.)
-3. **How HTTPS (TLS) combines both:** Your browser verifies the website's **Digital Certificate** (Asymmetric), uses Asymmetric crypto briefly to agree on a temporary session key, then switches to fast **Symmetric** encryption (AES) for your browsing.
+3. **Digital Certificates & Certificate Authorities (CAs):** How does your browser know `barclays.co.uk`'s padlock is genuinely Barclays and not a fake lookalike? Barclays gets a **Digital Certificate** (an unforgeable digital passport holding its Public Key) signed by a trusted global referee called a **Certificate Authority (CA)** built into your browser.
+4. **How HTTPS (TLS) combines both:** Your browser checks the website's **Digital Certificate** (Asymmetric), uses Asymmetric crypto briefly to agree on a temporary session key, then switches to fast **Symmetric** encryption (AES) for your browsing.
 
 ---
 
@@ -211,6 +215,7 @@ Large files are chopped into tiny envelopes called **Packets** (with "From IP", 
 * **Client (Your Browser/App):** Customer at the table viewing the menu (HTML/CSS/JavaScript).
 * **Server (The Kitchen):** Remote computer storing data and processing requests.
 * **API (The Waiter):** Carries structured requests (e.g., `GET /balance`) to the server and brings back data (usually **JSON**, a tidy text format like `{"user": "Sara", "balance": 250}`).
+* **HTTP Status Codes (How Servers Reply):** `200 OK` (worked), `403 Forbidden` (blocked—no permission), `404 Not Found` (missing page), `500 Internal Server Error` (server crashed—often a useful clue in Pentesting!).
 * **Browser Cookies (The VIP Wristband):** When you log into a website, it hands your browser a small piece of text called a **cookie** (a temporary ticket). On every click afterward, your browser automatically flashes that wristband so you don't have to re-type your password on every single page!
 * **JavaScript:** Programming code that runs *inside your browser* to make web pages interactive (popups, menus, live chat).
 
@@ -228,7 +233,18 @@ SELECT username, email FROM users WHERE user_id = 42;
 
 ## 2.6 Beginner Python & Scripting Basics
 
-You don't need to be a software engineer—just understand **variables** (`port = 443`), **lists** (`ports = [22, 80, 443]`), **`if/else`**, **`for` loops**, and **functions**. Read this 14-line security script:
+You don't need to be a software engineer—just learn to read short scripts. Start with this **5-line warm-up**:
+
+```python
+ports = [80, 443]           # A list of two port numbers
+for p in ports:             # Check each port one by one
+    if p == 443:
+        print("Port 443 is encrypted (HTTPS)")
+    else:
+        print("Port", p, "is NOT encrypted!")
+```
+
+Now read this **14-line security script** using a dictionary (`counts`) to spot repeated failed logins:
 
 ```python
 # A simple list of failed login attempts (IP addresses)

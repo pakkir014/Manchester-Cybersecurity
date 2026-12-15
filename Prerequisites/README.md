@@ -63,6 +63,12 @@ Running `ls -la` shows permission codes like `-rw-r-----`:
 * **3 Groups (in order):** **Owner** (`rw-`) | **Group** (`r--`) | **Others** (`---`).
 * **Rule:** Follow the **Principle of Least Privilege**—never give "Others" access to secret files or run normal apps as `root`.
 
+#### 1.5 Where to Practice Safely (On Your Own Laptop)
+You do **not** need to erase Windows or Mac to learn Linux:
+* **Easiest (Zero Setup):** Use **TryHackMe** (`tryhackme.com`), which opens a live Linux terminal right inside your web browser.
+* **Windows Built-In Option (WSL):** Windows 10/11 can run an official Ubuntu Linux terminal inside Windows (**Windows Subsystem for Linux**).
+* **Virtual Machine (VM):** Install free **VirtualBox** to run a practice Linux computer (e.g., Ubuntu or Kali Linux) inside a safe window on your laptop—if you break something inside the VM, you simply reset it!
+
 ---
 
 ### Prerequisite 2: How the Internet & Networks Work
@@ -85,8 +91,8 @@ One server (one IP) runs multiple apps at once. **Ports** (`0–65535`) act like
 | **443** | **HTTPS** | Encrypted websites (padlock icon—safe). |
 | **3389** | **RDP** | Windows graphical Remote Desktop login. |
 
-#### 2.3 DNS, Packets, TCP vs. UDP, Firewalls & VPNs
-* **DNS:** Translates human names (`manchester.ac.uk`) into IP addresses automatically.
+#### 2.3 DNS, Subdomains, Packets, TCP vs. UDP, Firewalls & VPNs
+* **DNS & Subdomains:** Translates human names (`manchester.ac.uk`) into IP addresses automatically. A **subdomain** is a prefix separating sections of a site (e.g., `mail.google.com` and `drive.google.com` are two subdomains—and often two separate servers—under `google.com`).
 * **Packets:** Large files are chopped into tiny envelopes (**packets**) labeled with Source IP, Destination IP, and data (**payload**).
 * **TCP vs. UDP:** **TCP** is *tracked signed-for delivery* (checks nothing was lost—used for websites/downloads). **UDP** is *throwing postcards* (faster, no receipt checks—used for video calls/gaming/DNS).
 * **Router:** Directs packets between networks. **Firewall:** Security guard allowing/blocking packets by rule. **VPN:** Encrypted tunnel hiding your traffic on public Wi-Fi.
@@ -119,6 +125,7 @@ One server (one IP) runs multiple apps at once. **Ports** (`0–65535`) act like
 * **Symmetric vs. Asymmetric Encryption:**
   * **Symmetric (e.g., AES):** One shared key locks and unlocks (super fast, used for bulk data).
   * **Asymmetric (e.g., RSA):** Two keys—a **Public Key** (open padlock anyone can lock messages with) and a secret **Private Key** (only you can unlock it). **Digital Signatures** flip this: sign with Private Key, anyone verifies with Public Key.
+* **Digital Certificates & Certificate Authorities (CAs):** How does your browser know `barclays.co.uk`'s padlock is really Barclays and not a fake lookalike? Barclays gets a **Digital Certificate** (an unforgeable digital passport holding their Public Key) signed by a trusted global referee called a **Certificate Authority (CA)**. Your browser already trusts top CAs built in, so it checks the signature automatically!
 * **How HTTPS (TLS) Works:** Uses Asymmetric crypto first to verify the website's **Digital Certificate** and safely agree on a temporary secret key, then switches to fast Symmetric AES encryption for your browsing.
 
 ---
@@ -130,6 +137,11 @@ One server (one IP) runs multiple apps at once. **Ports** (`0–65535`) act like
   * **Client (Browser/App):** Customer reading the menu (`HTML`/`CSS`/`JavaScript` running in your browser).
   * **Server (Kitchen):** Remote computer storing data and handling requests.
   * **API (Waiter):** Carries structured requests (`GET /balance`) and brings back **JSON** data (`{"user": "Sara", "balance": 250}`).
+* **HTTP Status Codes (How Servers Reply):** When your browser asks for a page, the server replies with a 3-digit code:
+  * **`200 OK`** = Page loaded normally.
+  * **`403 Forbidden`** = Server knows what you asked for, but you lack permission.
+  * **`404 Not Found`** = That webpage/file does not exist.
+  * **`500 Internal Server Error`** = The server crashed while processing your request (often a clue during Penetration Testing!).
 * **Browser Cookies:** Small "VIP wristband" text stored in your browser after logging in so you stay logged in across page clicks.
 * **Databases & SQL:** Websites store records in table-based databases queried with **SQL** (`SELECT email FROM users WHERE id = 42;`).
   * **SQL Injection (SQLi):** Gluing unvalidated user input straight into SQL lets attackers type `' OR 1=1 --` to dump data *(fixed with **parameterized queries**)*.
@@ -141,13 +153,24 @@ One server (one IP) runs multiple apps at once. **Ports** (`0–65535`) act like
 ### Prerequisite 6: Beginner Python & Scripting Basics
 **Needed for:** Modules 2, 5, 9
 
-You do **not** need to be a software developer—just learn to read short scripts covering **variables** (`port = 443`), **lists** (`ports = [22, 80, 443]`), **`if/else`**, **`for` loops**, and **functions**:
+You do **not** need to be a software developer—just learn to read short scripts. Start with this **5-line warm-up**:
+
+```python
+ports = [80, 443]           # A list of two port numbers
+for p in ports:             # Check each port one by one
+    if p == 443:
+        print("Port 443 is encrypted (HTTPS)")
+    else:
+        print("Port", p, "is NOT encrypted!")
+```
+
+Now read a slightly larger **10-line security script** using a dictionary (`counts`) to spot repeated failed logins:
 
 ```python
 failed_logins = ["192.168.1.5", "10.0.0.8", "192.168.1.5", "192.168.1.5"]
-counts = {}
+counts = {}                 # Empty scorebook to count failures per IP
 for ip in failed_logins:
-    counts[ip] = counts.get(ip, 0) + 1
+    counts[ip] = counts.get(ip, 0) + 1   # Add 1 to this IP's count
 
 for ip, total in counts.items():
     if total >= 3:
@@ -179,3 +202,22 @@ Tick these off before Week 1 in Manchester:
 - [ ] Read and trace a 10-line Python `for` loop and `if/else` check (try **freeCodeCamp Python for Beginners**).
 - [ ] Skim the 5 controls of **Cyber Essentials** on the official **UK NCSC (`ncsc.gov.uk`)** website.
 - [ ] Watch **Professor Messer (YouTube)** free **Network+** / **Security+** intro videos or **Harvard CS50 Cybersecurity**.
+
+---
+
+## 4. Quick Self-Check (5 Questions + Answers)
+
+Try answering these without scrolling up:
+
+1. **Q1:** Why shouldn't a forensic investigator immediately pull the power cable out of a hacked computer?
+2. **Q2:** If a file has Linux permissions `-rw-r--r--`, who can read it?
+3. **Q3:** What is the difference between **Port 80** and **Port 443**, and who verifies that a website's HTTPS padlock is genuine?
+4. **Q4:** A site shows your profile at `/profile?id=10`, and changing it to `id=11` shows someone else's account. Did the site fail **Authentication** or **Authorization**?
+5. **Q5:** What happens to a file's **SHA-256 hash** if you change a single capital letter inside the file?
+
+### Answers
+1. **A1:** Powering off wipes **RAM** completely, destroying live evidence like active malware, network connections, and encryption keys.
+2. **A2:** **Everyone** on the system—the Owner (`rw-`), the Group (`r--`), and **Others** (`r--`) can all read it.
+3. **A3:** Port `80` is unencrypted **HTTP**; Port `443` is encrypted **HTTPS**. A trusted **Certificate Authority (CA)** signs the site's Digital Certificate so your browser trusts the padlock.
+4. **A4:** **Authorization** (IDOR / Broken Access Control)—the site already knew *who* you were, but failed to check *whether you were allowed* to view `id=11`.
+5. **A5:** The entire 64-character SHA-256 hash changes completely (*avalanche effect*).
