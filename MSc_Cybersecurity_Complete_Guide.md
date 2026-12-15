@@ -174,6 +174,9 @@ Large files are chopped into tiny envelopes called **Packets** (with "From IP", 
 * **Firewall:** Security guard checking packets against rules (*"Allow port 443 in; block port 22 from strangers"*).
 * **VPN:** Builds an encrypted tunnel between your laptop and a trusted server so nobody on café Wi-Fi can read your traffic.
 
+### The TCP/IP 4-Layer Model (Envelopes Inside Envelopes)
+When you send data online, your computer wraps it in 4 nested envelopes: (1) **Application** (HTTPS/DNS/SSH message), (2) **Transport** (adds Port numbers + TCP/UDP), (3) **Internet** (adds Source & Destination IP addresses), and (4) **Network Access** (adds MAC addresses and sends signals over Wi-Fi or cables).
+
 ---
 
 ## 2.3 The CIA Triad & Security Thinking
@@ -192,6 +195,9 @@ Large files are chopped into tiny envelopes called **Packets** (with "From IP", 
 ### Authentication vs. Authorization
 * **Authentication ("Who are you?"):** Showing your passport at a hotel desk (username + password + MFA code).
 * **Authorization ("What are you allowed to do?"):** What rooms your programmed hotel keycard opens (your room yes, manager's office no).
+
+### Social Engineering & Phishing (Hacking Humans)
+Even the strongest technical lock fails if an attacker tricks a human into handing over the key! **Social engineering** uses urgency, fear, or trust to manipulate people; **Phishing** sends fake emails, SMS texts (**smishing**), or phone calls (**vishing**) pretending to be a bank, HMRC, or university IT to steal logins.
 
 ---
 

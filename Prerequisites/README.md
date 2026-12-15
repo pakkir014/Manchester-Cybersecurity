@@ -96,6 +96,11 @@ One server (one IP) runs multiple apps at once. **Ports** (`0–65535`) act like
 * **Packets:** Large files are chopped into tiny envelopes (**packets**) labeled with Source IP, Destination IP, and data (**payload**).
 * **TCP vs. UDP:** **TCP** is *tracked signed-for delivery* (checks nothing was lost—used for websites/downloads). **UDP** is *throwing postcards* (faster, no receipt checks—used for video calls/gaming/DNS).
 * **Router:** Directs packets between networks. **Firewall:** Security guard allowing/blocking packets by rule. **VPN:** Encrypted tunnel hiding your traffic on public Wi-Fi.
+* **The TCP/IP 4-Layer Model (Envelopes Inside Envelopes):** When you send a message online, it gets wrapped in 4 layers like nested envelopes:
+  1. **Application Layer:** Your message/app data (HTTP/HTTPS, DNS, SSH).
+  2. **Transport Layer:** Adds Port numbers & delivery rules (TCP or UDP).
+  3. **Internet Layer:** Adds Source & Destination **IP addresses**.
+  4. **Network Access Layer:** Adds **MAC addresses** and sends electrical/Wi-Fi signals across cables or air.
 
 ---
 
@@ -114,6 +119,7 @@ One server (one IP) runs multiple apps at once. **Ports** (`0–65535`) act like
 * **Authentication vs. Authorization:**
   * **Authentication ("Who are you?"):** Showing ID at reception (password + 2FA phone code).
   * **Authorization ("What can you access?"):** Which doors your hotel keycard unlocks (your room yes, manager's office no).
+* **Social Engineering & Phishing (Attacking Humans, Not Software):** Even the strongest lock fails if someone tricks you into handing over the key! **Social engineering** manipulates people into breaking security rules; **Phishing** is the most common form—sending fake urgent emails, texts (**smishing**), or calls (**vishing**) pretending to be your bank, HMRC, or university IT to steal passwords or install malware.
 
 ---
 
